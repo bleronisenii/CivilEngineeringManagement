@@ -1,0 +1,1 @@
+export const EURO_RATE = 61.5;
