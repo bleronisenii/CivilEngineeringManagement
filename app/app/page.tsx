@@ -1,4 +1,4 @@
-import TwoPane from "@/components/TwoPane";
+import TwoPane from "@/app/components/TwoPane";
 
 export default function Page() {
   return (

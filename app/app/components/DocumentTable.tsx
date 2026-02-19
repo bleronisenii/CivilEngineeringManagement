@@ -19,8 +19,6 @@ type EditState = {
 export default function DocumentTable(props: Props) {
   const [edit, setEdit] = useState<EditState | null>(null);
 
-  const visible = props.rows.length > 0;
-
   async function saveEdit() {
     if (!edit) return;
 
@@ -34,18 +32,10 @@ export default function DocumentTable(props: Props) {
     setEdit(null);
   }
 
-  if (!visible) {
-    return (
-      <div className="h-full flex items-center justify-center text-gray-600">
-        No rows yet
-      </div>
-    );
-  }
-
   return (
-    <div className="h-full overflow-auto">
-      <table className="w-full border-collapse font-serif text-[14px]">
-        <thead className="sticky top-0 bg-[rgb(210,210,210)]">
+    <div className="h-full overflow-auto rounded-2xl border border-slate-200 bg-white shadow-soft dark:border-slate-800 dark:bg-slate-900">
+      <table className="w-full border-collapse text-sm">
+        <thead className="sticky top-0 bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
           <tr>
             <Th>Data</Th>
             <Th>Dergesa</Th>
@@ -67,8 +57,8 @@ export default function DocumentTable(props: Props) {
               <tr
                 key={r.id}
                 className={[
-                  "border border-black text-center cursor-pointer",
-                  isSelected ? "bg-[#bcdcff]" : "bg-transparent",
+                  "text-center cursor-pointer border-t border-slate-200 dark:border-slate-800",
+                  isSelected ? "bg-slate-200/70 dark:bg-slate-800/70" : "hover:bg-slate-50 dark:hover:bg-slate-800/40",
                 ].join(" ")}
                 onClick={() => {
                   if (isSelected) props.onSelectRow(null);
@@ -97,18 +87,13 @@ export default function DocumentTable(props: Props) {
                       step="any"
                       value={edit.quantityText}
                       onChange={(e) =>
-                        setEdit((prev) =>
-                          prev ? { ...prev, quantityText: e.target.value } : prev
-                        )
+                        setEdit((prev) => (prev ? { ...prev, quantityText: e.target.value } : prev))
                       }
                       onKeyDown={(e) => {
                         if (e.key === "Enter") saveEdit();
                       }}
-                      onBlur={() => {
-                        // blur-save like your old JS
-                        saveEdit();
-                      }}
-                      className="w-[80px] border border-black bg-white text-center"
+                      onBlur={saveEdit}
+                      className="w-[90px] rounded-lg border border-slate-300 bg-white px-2 py-1 text-center text-sm dark:border-slate-700 dark:bg-slate-950"
                       autoFocus
                     />
                   ) : (
@@ -124,17 +109,13 @@ export default function DocumentTable(props: Props) {
                       step="any"
                       value={edit.priceText}
                       onChange={(e) =>
-                        setEdit((prev) =>
-                          prev ? { ...prev, priceText: e.target.value } : prev
-                        )
+                        setEdit((prev) => (prev ? { ...prev, priceText: e.target.value } : prev))
                       }
                       onKeyDown={(e) => {
                         if (e.key === "Enter") saveEdit();
                       }}
-                      onBlur={() => {
-                        saveEdit();
-                      }}
-                      className="w-[80px] border border-black bg-white text-center"
+                      onBlur={saveEdit}
+                      className="w-[90px] rounded-lg border border-slate-300 bg-white px-2 py-1 text-center text-sm dark:border-slate-700 dark:bg-slate-950"
                     />
                   ) : (
                     r.price
@@ -147,22 +128,17 @@ export default function DocumentTable(props: Props) {
           })}
         </tbody>
       </table>
+
+      <div className="px-3 py-2 text-[11px] text-slate-500 dark:text-slate-400">
+        Tip: double-click a row to edit Sasia/Cmimi.
+      </div>
     </div>
   );
 }
 
 function Th({ children }: { children: React.ReactNode }) {
-  return (
-    <th className="border border-black p-1 text-[clamp(12px,1.2vw,18px)]">
-      {children}
-    </th>
-  );
+  return <th className="px-2 py-2 text-xs font-semibold">{children}</th>;
 }
-
 function Td({ children }: { children: React.ReactNode }) {
-  return (
-    <td className="border border-black p-1 text-[clamp(12px,1.2vw,18px)]">
-      {children}
-    </td>
-  );
+  return <td className="px-2 py-2 text-xs">{children}</td>;
 }

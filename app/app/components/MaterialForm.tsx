@@ -1,10 +1,15 @@
 "use client";
 
+import Button from "./UI/Button";
+import Input from "./UI/Input";
+import Skeleton from "./UI/Skeleton";
+import ThemeToggle from "./ThemeToggle";
+
 type Props = {
   loading: boolean;
-  error: string;
   materialsCount: number;
 
+  // values
   idText: string;
   materiali: string;
   njesia: string;
@@ -12,8 +17,15 @@ type Props = {
   cmimiText: string;
   shumaValue: string;
 
+  // errors
+  idError?: string | null;
+  sasiaError?: string | null;
+  cmimiError?: string | null;
+  formError?: string | null;
+
   imageSrc: string;
 
+  // handlers
   onIdTextChange: (v: string) => void;
   onIdCommit: () => void;
 
@@ -24,143 +36,164 @@ type Props = {
   onAdd: () => void;
   onDeleteSelected: () => void;
   onDeleteAll: () => void;
+
+  // state
+  canAdd: boolean;
 };
 
 export default function MaterialForm(props: Props) {
   return (
-    <div className="flex flex-col flex-1">
-      {/* tables area */}
-      <div className="mt-1 h-[200px] flex shrink-0">
-        {/* left half */}
-        <div className="w-1/2 h-full">
-          <div className="h-full border-collapse flex flex-col">
-            <Row label="ID">
-              <input
-                value={props.idText}
-                onChange={(e) => props.onIdTextChange(e.target.value)}
-                onBlur={props.onIdCommit}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") props.onIdCommit();
-                }}
-                className="w-full h-full text-center text-[clamp(16px,2vw,27px)] border border-black bg-white"
-                placeholder={props.loading ? "Loading..." : props.materialsCount ? "10 or Armature 8" : "No materials"}
-              />
-            </Row>
+    <div className="flex flex-col flex-1 px-4 pb-4">
+      {/* Top mini toolbar */}
+      <div className="mt-2 flex items-center justify-between">
+        <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+          Input
+        </div>
+        <ThemeToggle />
+      </div>
 
-            <Row label="MATERIALI">
-              <input
-                value={props.materiali}
-                readOnly
-                className="w-full h-full text-center text-[clamp(16px,2vw,27px)] border border-black bg-gray-100"
-              />
-            </Row>
-
-            <Row label="NJESIA">
-              <input
-                value={props.njesia}
-                readOnly
-                className="w-full h-full text-center text-[clamp(16px,2vw,27px)] border border-black bg-gray-100"
-              />
-            </Row>
-          </div>
+      {/* Form grid */}
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <div>
+          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            ID (or name)
+          </label>
+          {props.loading ? (
+            <Skeleton className="mt-1 h-10" />
+          ) : (
+            <Input
+              value={props.idText}
+              onChange={(e) => props.onIdTextChange(e.target.value)}
+              onBlur={props.onIdCommit}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") props.onIdCommit();
+              }}
+              placeholder={props.materialsCount ? "10 or Armature 8" : "No materials"}
+              error={props.idError}
+              className="mt-1 h-10"
+            />
+          )}
         </div>
 
-        {/* right half */}
-        <div className="w-1/2 h-full">
-          <div className="h-full border-collapse flex flex-col">
-            <Row label="SASIA" right>
-              <input
-                type="number"
-                value={props.sasiaText}
-                onChange={(e) => props.onSasiaChange(e.target.value)}
-                className="w-full h-full text-center text-[clamp(16px,2vw,27px)] border border-black border-l-0 bg-white"
-              />
-            </Row>
+        <div>
+          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            Materiali
+          </label>
+          {props.loading ? (
+            <Skeleton className="mt-1 h-10" />
+          ) : (
+            <Input
+              value={props.materiali}
+              readOnly
+              className="mt-1 h-10 bg-slate-50 dark:bg-slate-950"
+            />
+          )}
+        </div>
 
-            <Row label="CMIMI" right>
-              <input
-                type="number"
-                value={props.cmimiText}
-                onChange={(e) => props.onCmimiChange(e.target.value)}
-                className="w-full h-full text-center text-[clamp(16px,2vw,27px)] border border-black border-l-0 bg-white"
-              />
-            </Row>
+        <div>
+          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            Njesia
+          </label>
+          {props.loading ? (
+            <Skeleton className="mt-1 h-10" />
+          ) : (
+            <Input
+              value={props.njesia}
+              readOnly
+              className="mt-1 h-10 bg-slate-50 dark:bg-slate-950"
+            />
+          )}
+        </div>
 
-            <Row label="SHUMA" right>
-              <input
-                value={props.shumaValue}
-                readOnly
-                className="w-full h-full text-center text-[clamp(16px,2vw,27px)] border border-black border-l-0 bg-gray-100"
-              />
-            </Row>
-          </div>
+        <div>
+          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            Shuma
+          </label>
+          {props.loading ? (
+            <Skeleton className="mt-1 h-10" />
+          ) : (
+            <Input
+              value={props.shumaValue}
+              readOnly
+              className="mt-1 h-10 bg-slate-50 dark:bg-slate-950"
+            />
+          )}
+        </div>
+
+        <div>
+          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            Sasia
+          </label>
+          {props.loading ? (
+            <Skeleton className="mt-1 h-10" />
+          ) : (
+            <Input
+              type="number"
+              value={props.sasiaText}
+              onChange={(e) => props.onSasiaChange(e.target.value)}
+              error={props.sasiaError}
+              className="mt-1 h-10"
+            />
+          )}
+        </div>
+
+        <div>
+          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            Cmimi
+          </label>
+          {props.loading ? (
+            <Skeleton className="mt-1 h-10" />
+          ) : (
+            <Input
+              type="number"
+              value={props.cmimiText}
+              onChange={(e) => props.onCmimiChange(e.target.value)}
+              error={props.cmimiError}
+              className="mt-1 h-10"
+            />
+          )}
         </div>
       </div>
 
       {/* Image */}
-      <div className="w-[60%] flex-1 min-h-0 border border-black mx-auto mt-5 flex items-center justify-center bg-white">
-        {props.imageSrc ? (
-          <img src={props.imageSrc} alt="material" className="w-full h-full object-contain" />
-        ) : (
-          <span className="text-sm text-gray-500">No image</span>
-        )}
+      <div className="mt-4 flex-1 min-h-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-soft dark:border-slate-800 dark:bg-slate-900">
+        <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          Preview
+        </div>
+        <div className="mt-3 h-[calc(100%-28px)] w-full rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950 flex items-center justify-center overflow-hidden">
+          {props.imageSrc ? (
+            <img src={props.imageSrc} alt="material" className="h-full w-full object-contain" />
+          ) : (
+            <span className="text-xs text-slate-500">No image</span>
+          )}
+        </div>
       </div>
 
       {/* Buttons */}
-      <div className="h-[118px] flex items-center justify-around shrink-0">
-        <button
-          onClick={props.onPrint}
-          className="w-[22%] h-[55%] border border-black bg-white text-[clamp(14px,1.6vw,23px)]"
-        >
-          PRINT
-        </button>
-        <button
-          onClick={props.onAdd}
-          className="w-[22%] h-[55%] border border-black bg-white text-[clamp(14px,1.6vw,23px)]"
-        >
-          ADD
-        </button>
-        <button
-          onClick={props.onDeleteSelected}
-          className="w-[22%] h-[55%] border border-black bg-white text-[clamp(14px,1.6vw,23px)]"
-        >
-          DELETE
-        </button>
-        <button
-          onClick={props.onDeleteAll}
-          className="w-[22%] h-[55%] border border-black bg-white text-[clamp(14px,1.6vw,23px)]"
-        >
-          DELETE ALL
-        </button>
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        <Button variant="secondary" onClick={props.onPrint} className="h-11">
+          Print
+        </Button>
+
+        <Button variant="primary" onClick={props.onAdd} className="h-11" disabled={!props.canAdd}>
+          Add
+        </Button>
+
+        <Button variant="destructive" onClick={props.onDeleteSelected} className="h-11">
+          Delete
+        </Button>
+
+        <Button variant="destructive" onClick={props.onDeleteAll} className="h-11">
+          Delete All
+        </Button>
       </div>
 
-      {/* error */}
-      <div className="px-3 pb-3">
-        {props.error ? (
-          <div className="text-sm text-red-700 bg-red-100 border border-red-300 p-2">
-            {props.error}
-          </div>
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
-function Row(props: { label: string; right?: boolean; children: React.ReactNode }) {
-  return (
-    <div className="flex flex-1">
-      <div
-        className={[
-          "w-1/2 border border-black flex items-center justify-start px-2",
-          props.right ? "border-l-0" : "",
-        ].join(" ")}
-        style={{ fontSize: "clamp(18px, 2.2vw, 30px)" }}
-      >
-        {props.label}
-      </div>
-      <div className={["w-1/2", props.right ? "" : ""].join(" ")}>
-        {props.children}
-      </div>
+      {/* Form-level error */}
+      {props.formError ? (
+        <div className="mt-3 rounded-2xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-900 dark:border-rose-900 dark:bg-rose-950 dark:text-rose-100">
+          {props.formError}
+        </div>
+      ) : null}
     </div>
   );
 }

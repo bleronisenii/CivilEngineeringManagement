@@ -2,32 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
-/* PRINT: only show the right-side container */
 @media print {
-  @page {
-    size: A4 portrait;
-    margin: 10mm;
-  }
+  @page { size: A4 portrait; margin: 10mm; }
 
-  body {
-    overflow: visible;
-  }
+  body { overflow: visible; }
+  body * { visibility: hidden; }
 
-  body * {
-    visibility: hidden;
-  }
-
-  .print-area,
-  .print-area * {
-    visibility: visible;
-  }
+  .print-area, .print-area * { visibility: visible; }
 
   .print-area {
     position: absolute;
-    left: 0;
-    top: 0;
+    left: 0; top: 0;
     width: 100%;
-    max-width: 100%;
     transform: scale(0.95);
     transform-origin: top left;
   }

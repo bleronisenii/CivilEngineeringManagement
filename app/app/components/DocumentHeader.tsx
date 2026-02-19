@@ -1,4 +1,14 @@
-export default function DocumentHeader({ dateText }: { dateText: string }) {
+"use client";
+
+import { useEffect, useState } from "react";
+
+export default function DocumentHeader() {
+  const [dateText, setDateText] = useState<string>("");
+
+  useEffect(() => {
+    setDateText(new Date().toLocaleString("en-GB"));
+  }, []);
+
   return (
     <div className="h-[18%] shrink-0 w-full flex items-center justify-around">
       <div className="w-[30%] h-full flex flex-col items-center justify-center text-center font-serif">

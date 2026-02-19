@@ -25,7 +25,7 @@
     "baseUrl": ".", // ✅ REQUIRED
     "paths": {
       "@/*": [
-        "./app/*"
+        "./*"
       ] // ✅ if you don't use src/
     }
   },
